@@ -1,0 +1,5 @@
+# Variante sans Maven dans Docker : le JAR est compilé avant sur le PC (mvn clean package -DskipTests)
+FROM eclipse-temurin:17-jre-jammy
+VOLUME /tmp
+COPY target/*.jar voiture-service.jar
+ENTRYPOINT ["java","-jar","/voiture-service.jar"]

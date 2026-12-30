@@ -1,0 +1,14 @@
+# Surcharge : utilise les JAR compilés sur le PC au lieu de lancer Maven dans Docker
+services:
+  gateway-service:
+    build:
+      context: ./gatewayService
+      dockerfile: Dockerfile.jar
+  client-service:
+    build:
+      context: ./clientService
+      dockerfile: Dockerfile.jar
+  voiture-service:
+    build:
+      context: ./voitureService
+      dockerfile: Dockerfile.jar

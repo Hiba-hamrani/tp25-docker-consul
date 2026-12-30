@@ -1,0 +1,25 @@
+server:
+  port: 8089
+
+spring:
+  application:
+    name: service-voiture
+  # Valeurs pour un lancement "à la main" sur le PC. Dans Docker, docker-compose.yml les remplace
+  # par les variables d'environnement SPRING_DATASOURCE_* et SPRING_CLOUD_CONSUL_*.
+  datasource:
+    url: jdbc:mysql://localhost:3306/Micro_VoitureDB?createDatabaseIfNotExist=true
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        enabled: true
+        prefer-ip-address: true   # Consul vérifie la santé du service via l'IP du conteneur
+        health-check-path: /actuator/health
+        health-check-interval: 10s

@@ -1,0 +1,22 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    consul:
+      host: localhost        # dans Docker : SPRING_CLOUD_CONSUL_HOST=consul
+      port: 8500
+      discovery:
+        enabled: true
+        prefer-ip-address: true
+        health-check-path: /actuator/health
+        health-check-interval: 10s
+    gateway:
+      discovery:
+        locator:
+          # Crée une route par service connu de Consul :
+          # /service-client/** -> service-client, /service-voiture/** -> service-voiture
+          enabled: true
+          lower-case-service-id: true
